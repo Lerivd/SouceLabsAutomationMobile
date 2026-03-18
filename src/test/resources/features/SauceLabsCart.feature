@@ -9,5 +9,5 @@ Feature: Proceso de Compra - Sauce Labs
     Examples:
       | PRODUCTO                  | UNIDADES |
       | Sauce Labs Backpack       | 1        |
-      | Sauce Labs Bolt T-Shirt | 5        |
+      | Sauce Labs Bolt - T-Shirt | 1        |
       | Sauce Labs Bike Light     | 2        |
