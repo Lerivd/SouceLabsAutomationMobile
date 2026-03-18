@@ -1,7 +1,7 @@
-Feature: Proceso de Compra - Sauce Labs
+Feature: Proceso de Carga de Productos - Sauce Labs
 
   @Cart
-  Scenario Outline: Proceso de compra exitoso
+  Scenario Outline: Productos cargados con éxito
     Given estoy en la aplicacion de Sauce Labs
     And valido que carguen correctamente los productos en la galeria
     When agrego <UNIDADES> del siguiente producto "<PRODUCTO>"
