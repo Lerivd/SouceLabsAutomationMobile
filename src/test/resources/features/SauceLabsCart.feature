@@ -1,6 +1,6 @@
 Feature: Proceso de Compra - Sauce Labs
 
-  @Shopping
+  @Cart
   Scenario Outline: Proceso de compra exitoso
     Given estoy en la aplicacion de Sauce Labs
     And valido que carguen correctamente los productos en la galeria

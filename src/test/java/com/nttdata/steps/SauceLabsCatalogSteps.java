@@ -16,4 +16,16 @@ public class SauceLabsCatalogSteps {
         catalog.clickMenu();
         catalog.clickLogin();
     }
+
+    public void validarProductosCargados() {
+        System.out.println("falta implementar");
+    }
+
+    public void clickProducto(String producto) {
+        System.out.println("falta implementar");
+    }
+
+    public void agregarCarrito() {
+        System.out.println("falta implementar");
+    }
 }
