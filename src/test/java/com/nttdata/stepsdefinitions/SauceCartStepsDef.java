@@ -36,7 +36,8 @@ public class SauceCartStepsDef {
         catalogSteps.clickProducto(producto);
         detailProductSteps.validarVentanaDetalle();
         detailProductSteps.agregarUnidades(unidades);
-        catalogSteps.agregarCarrito();
+        detailProductSteps.agregarCarrito();
+        catalogSteps.clickCarrito();
     }
 
     @Then("valido el carrito de compra actualice correctamente")

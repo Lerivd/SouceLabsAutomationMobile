@@ -1,31 +1,35 @@
 package com.nttdata.steps;
 
 import com.nttdata.screens.SauceCatalogScreen;
+import org.junit.Assert;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+import static net.serenitybdd.core.Serenity.getDriver;
 
 public class SauceLabsCatalogSteps {
-    SauceCatalogScreen catalog;
+    SauceCatalogScreen catalogScreen;
 
     public void validarVentanaInicial() {
-        // Validar que se encuentra en la pantalla inicial de SauceDemo
-        boolean isOnInitialScreen = catalog.validarPantallaInicial();
-        if (!isOnInitialScreen)
-            throw new AssertionError("No se encuentra en la pantalla inicial de SauceDemo");
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        Assert.assertTrue("No se encuentra en la ventana inicial de la app", catalogScreen.estamosEnVentanaInicial());
     }
 
     public void irALaVentanaDeLogin() {
-        catalog.clickMenu();
-        catalog.clickLogin();
+        catalogScreen.clickMenu();
+        catalogScreen.clickLogin();
     }
 
     public void validarProductosCargados() {
-        System.out.println("falta implementar");
+        Assert.assertTrue("Los productos no se han cargado", catalogScreen.productosCargados());
     }
 
     public void clickProducto(String producto) {
-        System.out.println("falta implementar");
+        catalogScreen.clickProducto(producto);
     }
 
-    public void agregarCarrito() {
-        System.out.println("falta implementar");
+    public void clickCarrito() {
+        catalogScreen.clickCarrito();
     }
 }
