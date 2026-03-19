@@ -1,9 +1,6 @@
 package com.nttdata.stepsdefinitions;
 
-import com.nttdata.steps.SauceCartSteps;
-import com.nttdata.steps.SauceDetailProductSteps;
-import com.nttdata.steps.SauceLabsCatalogSteps;
-import com.nttdata.steps.SuaceLabsLoginSteps;
+import com.nttdata.steps.*;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -17,6 +14,9 @@ public class SauceCartStepsDef {
 
     @Steps
     SauceDetailProductSteps detailProductSteps;
+
+    @Steps
+    SauceNavBarSteps navBarSteps;
 
     @Steps
     SauceCartSteps cartSteps;
@@ -37,7 +37,7 @@ public class SauceCartStepsDef {
         detailProductSteps.validarVentanaDetalle();
         detailProductSteps.agregarUnidades(unidades);
         detailProductSteps.agregarCarrito();
-        catalogSteps.clickCarrito();
+        navBarSteps.clickCarrito();
     }
 
     @Then("valido el carrito de compra actualice correctamente")

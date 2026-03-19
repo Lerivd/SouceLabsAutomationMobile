@@ -10,10 +10,6 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
 public class SauceCatalogScreen extends PageObject {
-
-    @AndroidFindBy(id = "com.saucelabs.mydemoapp.android:id/menuIV")
-    private WebElement btnMenu;
-
     @AndroidFindBy(xpath = "//android.widget.TextView[@text=\"Log In\"]")
     private WebElement btnLogin;
 
@@ -23,31 +19,28 @@ public class SauceCatalogScreen extends PageObject {
     @AndroidFindBy(id = "com.saucelabs.mydemoapp.android:id/productRV")
     private WebElement arrayProducts;
 
-    @AndroidFindBy(id = "com.saucelabs.mydemoapp.android:id/cartIV")
-    private WebElement btnToCart;
-
-    public void clickMenu() {
-        btnMenu.click();
-    }
-
     public void clickLogin() {
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.elementToBeClickable(btnLogin));
         btnLogin.click();
     }
 
     public boolean estamosEnVentanaInicial() {
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.visibilityOf(lblTitleCatalog));
         return lblTitleCatalog.isDisplayed();
     }
 
     public boolean productosCargados() {
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.visibilityOf(arrayProducts));
         return arrayProducts.isDisplayed();
     }
 
     public void clickProducto(String producto) {
         WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//android.widget.ImageView[@content-desc='" + producto + "']"))).click();
-    }
-
-    public void clickCarrito() {
-        btnToCart.click();
+        wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//android.widget.ImageView[@content-desc='" + producto + "']"))
+        ).click();
     }
 }
